@@ -9,7 +9,11 @@ class Api<T:Responsable>: Apiable {
     typealias ResponsableType = T
 	
     // Configure your request that will send to server
-    static func createRequest(baseUrl:String, endPoint:String, method:HTTPMethod, parameters:Dictionary<String, Any>?, token:String?)-> DataRequest {
+    static func createRequest(baseUrl:String, 
+                              endPoint:String, 
+                              method:HTTPMethod, 
+                              parameters:Dictionary<String, Any>?, 
+                              token:String?)-> DataRequest {
         
         let manager = Alamofire.SessionManager.default
         manager.session.configuration.timeoutIntervalForRequest = 120
@@ -48,7 +52,8 @@ class Api<T:Responsable>: Apiable {
     
     // Handle the way your server throw an error or a success response,
     // then map it to (response, error)
-    static func transformResponseObject(_ responseObject:DataResponse<Any>)->  (response:[String:Any]?, error:Error?) {
+    static func transformResponseObject(_ responseObject:DataResponse<Any>)
+    	-> (response:[String:Any]?, error:Error?) {
         guard let result = try? JSON(data: responseObject.data!) else {
             let error = NSError(code: .apiWrongStructure, description: "Wrong response structure")
             return (response: nil, error: error)
@@ -154,4 +159,3 @@ Api<BookInfo>.create(parameter: parameter, token:"your api token").response { bo
     print("A new book was created: "\(book.name!)")
 }
 ```
-
